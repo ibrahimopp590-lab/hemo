@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Hemo | مذاكرتك</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5fc;--card:#fff;--tx:#1b1e2e;--mut:#656a82;--bd:#e4e2f0;--soft:#f0edff;--a:#ff4d8d;--b:#7c3aed;--ok:#16a34a;--no:#dc2626}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--tx:#eceefa;--mut:#a0a5c2;--bd:#2c3150;--soft:#232848;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tajawal,system-ui,sans-serif;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+h1{margin:0;font-size:30px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:17px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:14px}
+.mut{color:var(--mut);font-size:14px;margin:6px 0}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+.btn{border:0;border-radius:14px;padding:11px 18px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;cursor:pointer;font-weight:700}
+.btn.ghost{background:var(--soft);color:var(--tx)}.btn:disabled{opacity:.5}
+select,input[type=text],input[type=password],textarea{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;max-width:100%}
+textarea,input[type=text],input[type=password]{width:100%}
+textarea{min-height:110px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.drop{display:block;border:2px dashed var(--a);border-radius:16px;padding:18px;text-align:center;cursor:pointer;font-weight:700}
+.file{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.file label{flex:1;display:flex;gap:10px;align-items:center;min-width:0;cursor:pointer}
+.file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file input{width:20px;height:20px;accent-color:var(--b);flex:none}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:18px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+nav button{border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:8px 2px;cursor:pointer;font-size:13px}
+nav button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.sec{display:none}.sec.on{display:block}
+.out{margin-top:12px}.out h4{margin:14px 0 4px;color:var(--b)}.out ul{padding-inline-start:22px}
+.q{margin:18px 0}
+.opt{display:block;width:100%;text-align:start;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,transparent)}
+.why{display:none;color:var(--mut);font-size:14px}
+.fc{min-height:190px;display:grid;place-items:center;text-align:center;padding:24px;border-radius:18px;background:var(--soft);cursor:pointer;font-size:18px;margin-top:12px}
+.note{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:14px;margin:8px 0}
+a{color:var(--b)}
+@media print{body{background:#fff;color:#000}.wrap>*:not(main){display:none}.sec:not(#sum),#sum>.row,#sum>h2{display:none!important}.card{border:0;background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>🍭 Hemo</h1><p class="mut">١) ضيف ملفك ٢) علّم عليه ٣) اختار اللي عايزه</p></header>
+
+<div class="card">
+<h2>📁 ملفاتي</h2>
+<label class="drop">➕ ضيف ملف (PDF أو Word أو نص)<input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md,.csv" hidden></label>
+<div id="status" class="mut"></div>
+<div id="files"></div>
+<details><summary class="mut">✍️ أو الصق نص بإيدك</summary><textarea id="paste" placeholder="الصق الدرس هنا"></textarea><div class="row"><button class="btn ghost" id="addpaste">حفظ النص</button></div></details>
+<div class="row"><span class="mut">لغة النتيجة:</span><select id="lang"><option value="ar">العربية</option><option value="en">English</option><option value="same">زي الملف</option></select></div>
+</div>
+
+<nav id="nav"><button data-t="qz" class="on">📝<br>امتحان</button><button data-t="sum">✨<br>ملخص</button><button data-t="fc">🗂️<br>بطاقات</button><button data-t="tu">🎓<br>اسأل</button><button data-t="lb">💾<br>محفوظات</button></nav>
+
+<main>
+<section id="qz" class="sec card on"><h2>📝 امتحان</h2>
+<div class="row"><span class="mut">عدد الأسئلة:</span><select id="qn"><option>5</option><option selected>10</option><option>15</option><option>20</option></select><button class="btn" id="go-qz">ابدأ الامتحان</button></div>
+<div id="score" class="note" hidden></div><div id="o-qz" class="out"></div></section>
+
+<section id="sum" class="sec card"><h2>✨ ملخص</h2>
+<div class="row"><select id="style"><option value="نقاط تحت عناوين">نقاط</option><option value="شرح مبسط بأمثلة">شرح مبسط</option><option value="أهم ما يأتي في الامتحان">للامتحان</option></select><button class="btn" id="go-sum">لخّص</button></div>
+<div id="o-sum" class="out"></div>
+<div class="row" id="sum-act" hidden><button class="btn ghost" id="save">💾 حفظ</button><button class="btn ghost" onclick="print()">📄 PDF</button></div></section>
+
+<section id="fc" class="sec card"><h2>🗂️ بطاقات</h2><button class="btn" id="go-fc">اعمل بطاقات</button><div id="o-fc"></div>
+<div class="row" id="fc-nav" hidden><button class="btn ghost" id="prev">السابقة</button><button class="btn ghost" id="next">التالية</button><span id="fc-n" class="mut"></span></div></section>
+
+<section id="tu" class="sec card"><h2>🎓 اسأل عن درسك</h2><div id="chat" class="out"></div><div class="row"><input type="text" id="ask" placeholder="اكتب سؤالك"><button class="btn" id="go-tu">إرسال</button></div></section>
+
+<section id="lb" class="sec card"><h2>💾 محفوظاتي</h2><div id="lib"></div><div id="lib-view" class="out"></div></section>
+</main>
+
+<details class="card" id="keybox"><summary>🔑 تشغيل الذكاء الاصطناعي</summary>
+<p class="mut">الصق مفتاحك المجاني مرة واحدة. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">هاته من هنا</a></p>
+<input type="password" id="key" placeholder="المفتاح" autocomplete="off"><div class="row"><button class="btn" id="keysave">حفظ</button><span class="mut" id="keyst"></span></div></details>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem={};
+const get=(k,d)=>{if(k in mem)return mem[k];try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const put=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const rnd=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n').map(l=>{let m;
+ if(m=l.match(/^#{1,4}\s+(.*)/))return'<h4>'+m[1]+'</h4>';
+ if(m=l.match(/^\s*[-*•]\s+(.*)/))return'<ul><li>'+m[1]+'</li></ul>';
+ return l.trim()?'<p>'+l+'</p>':''}).join('').replace(/<\/ul><ul>/g,'')}
+
+/* files */
+let files=get('files',[]);
+function saveFiles(){if(!put('files',files))$('#status').textContent='ℹ️ مساحة المتصفح اتملت: الملف شغال دلوقتي، امسح ملفات قديمة عشان يفضل محفوظ.'}
+function drawFiles(){$('#files').innerHTML=files.map((f,i)=>'<div class="file"><label><input type="checkbox" data-i="'+i+'"'+(f.on?' checked':'')+'><span>'+esc(f.name)+'</span></label><button class="x" data-del="'+i+'" aria-label="امسح">🗑️</button></div>').join('')||'<p class="mut">لسه مفيش ملفات.</p>'}
+$('#files').onchange=e=>{const i=e.target.dataset.i;if(i!==undefined){files[i].on=e.target.checked;saveFiles()}};
+$('#files').onclick=e=>{const d=e.target.dataset.del;if(d!==undefined&&confirm('تمسح الملف ده؟')){files.splice(+d,1);saveFiles();drawFiles()}};
+function addText(name,text){files.unshift({name,text,on:true});saveFiles();drawFiles()}
+$('#addpaste').onclick=()=>{const t=$('#paste').value.trim();if(!t)return;addText(t.slice(0,30),t);$('#paste').value=''};
+const src=()=>files.filter(f=>f.on).map(f=>f.text).join('\n\n');
+const loaded={};
+const load=u=>loaded[u]||(loaded[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete loaded[u];s.remove();no()};document.head.appendChild(s)}));
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+async function readFile(f){const n=f.name.toLowerCase();
+ if(n.endsWith('.pdf')){await load(CDN+'pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdf.js/3.11.174/pdf.worker.min.js';
+  const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let t='';
+  for(let i=1;i<=d.numPages;i++){const c=await(await d.getPage(i)).getTextContent();t+=c.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')+'\n'}return t}
+ if(n.endsWith('.docx')){await load(CDN+'mammoth/1.6.0/mammoth.browser.min.js');return(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+ return f.text()}
+$('#file').onchange=async e=>{const list=[...e.target.files];e.target.value='';const notes=[];
+ for(const f of list){$('#status').textContent='⏳ بقرا '+f.name;
+  try{const t=(await readFile(f)).trim();if(t.length<30){notes.push('ℹ️ '+f.name+': صور من غير نص، جرّب نسخة فيها نص.');continue}addText(f.name,t);notes.push('✅ '+f.name+' اتحفظ')}
+  catch(x){notes.push('ℹ️ '+f.name+': ما اتقراش. اتأكد من النت وضيفه تاني.')}}
+ $('#status').textContent=notes.join(' · ')};
+
+/* AI: newest free model first, the rest step in automatically */
+const MODELS=['gemini-4-hydrogen','gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-flash-latest'];
+let KEY='';try{KEY=localStorage.getItem('k')||localStorage.getItem('akey')||''}catch(e){}
+let why='';
+async function ai(prompt,json){
+ if(!KEY){why='ضيف المفتاح من تحت عشان النتيجة تبقى أذكى.';return null}
+ why='الذكاء الاصطناعي مشغول دلوقتي، جرّب بعد شوية.';
+ for(const m of MODELS){
+  const c=new AbortController(),timer=setTimeout(()=>c.abort(),90000);
+  try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',signal:c.signal,headers:{'content-type':'application/json','x-goog-api-key':KEY},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:json?{responseMimeType:'application/json'}:{}})});
+   const d=await r.json();
+   if(r.ok){const t=(d.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+    if(t){if(!json)return t;const j=JSON.parse(t.replace(/```json|```/g,''));if(Array.isArray(j)&&j.length)return j}}
+   else if(r.status===401||r.status===403||/api.?key/i.test(d.error?.message||'')){why='راجع المفتاح تحت والصقه من جديد.';$('#keybox').open=true;return null}
+  }catch(e){}finally{clearTimeout(timer)}
+ }
+ return null}
+const lang=()=>({ar:'اكتب بالعربية المبسطة.',en:'Write everything in English.',same:'اكتب بنفس لغة المادة.'})[$('#lang').value];
+const material=()=>'\nالمادة:\n"""\n'+src().slice(0,100000)+'\n"""';
+const offline=()=>'<div class="note">ℹ️ دي نسخة سريعة من نص ملفك من غير ذكاء اصطناعي. '+why+'</div>';
+
+/* backup generators: work straight from the file text */
+const sentences=()=>[...new Set(src().split(/(?<=[.!?؟])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>25&&s.length<300))];
+const words=s=>s.match(/[\p{L}\p{M}]{4,}/gu)||[];
+function cloze(n){const all=[...new Set(words(src()))];if(all.length<4)return[];
+ return rnd(sentences()).map(s=>{const w=words(s).sort((a,b)=>b.length-a.length)[0];if(!w)return null;
+  const o=rnd([w,...rnd(all.filter(x=>x.toLowerCase()!==w.toLowerCase())).slice(0,3)]);
+  return{q:s.replace(w,'ـــــــ'),o,a:o.indexOf(w),why:s}}).filter(Boolean).slice(0,n)}
+function extract(){const f={};words(src().toLowerCase()).forEach(w=>f[w]=(f[w]||0)+1);
+ const s=sentences(),score=x=>{const w=words(x.toLowerCase());return w.reduce((a,b)=>a+f[b],0)/(w.length+5)};
+ const top=new Set([...s].sort((a,b)=>score(b)-score(a)).slice(0,12));
+ return'## أهم النقاط\n'+(s.filter(x=>top.has(x)).map(x=>'- '+x).join('\n')||src().slice(0,1500))}
+
+async function run(btn,out,job){if(!src().trim()){out.innerHTML='<p class="note">👆 ضيف ملف وعلّم عليه الأول.</p>';return}
+ const label=btn.textContent;btn.disabled=true;btn.textContent='⏳ ثواني…';
+ try{await job()}catch(e){out.innerHTML='<p class="note">دوس على الزرار مرة كمان.</p>'}
+ btn.disabled=false;btn.textContent=label}
+
+/* exam */
+$('#go-qz').onclick=()=>run($('#go-qz'),$('#o-qz'),async()=>{const o=$('#o-qz'),n=+$('#qn').value;$('#score').hidden=true;o.innerHTML='';
+ let q=await ai('اعمل '+n+' سؤال اختيار من متعدد من المادة فقط. '+lang()+' مصفوفة JSON فقط: [{"q":"","o":["","","",""],"a":0,"why":""}] و a رقم الإجابة الصحيحة من 0.'+material(),true),local=false;
+ q=(q||[]).filter(x=>x&&x.q&&Array.isArray(x.o)&&x.o.length>1&&x.o[+x.a]!==undefined);
+ if(!q.length){q=cloze(n);local=true}
+ if(!q.length){o.innerHTML='<p class="note">النص قصير على امتحان، ضيف جزء أكبر من الدرس. '+why+'</p>';return}
+ o.innerHTML=(local?offline():'')+q.map((x,i)=>'<div class="q" data-a="'+(+x.a)+'"><b dir="auto">'+(i+1)+'. '+esc(x.q)+'</b>'+x.o.map((v,j)=>'<button class="opt" dir="auto" data-j="'+j+'">'+esc(v)+'</button>').join('')+'<div class="why" dir="auto">'+esc(x.why||'')+'</div></div>').join('');
+ let done=0,right=0;
+ o.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const d=b.parentNode;if(d.dataset.done)return;d.dataset.done=1;
+  const a=+d.dataset.a;d.querySelectorAll('.opt')[a].classList.add('ok');if(+b.dataset.j===a)right++;else b.classList.add('no');d.querySelector('.why').style.display='block';
+  done++;const s=$('#score');s.hidden=false;s.textContent='النتيجة: '+right+' من '+q.length+(done===q.length?' 🎉':'')}});
+
+/* summary */
+let last='';
+$('#go-sum').onclick=()=>run($('#go-sum'),$('#o-sum'),async()=>{const o=$('#o-sum');$('#sum-act').hidden=true;o.innerHTML='';
+ const r=await ai('لخّص المادة بشكل: '+$('#style').value+'. '+lang()+' لا تضف معلومات من خارجها.'+material());
+ last=r||extract();o.innerHTML=(r?'':offline())+'<div dir="auto">'+md(last)+'</div>';$('#sum-act').hidden=false;$('#save').textContent='💾 حفظ'});
+$('#save').onclick=()=>{const a=get('lib',[]);a.unshift({h:last.replace(/[#*-]/g,'').trim().slice(0,50),t:last});$('#save').textContent=put('lib',a.slice(0,50))?'✅ اتحفظ':'ℹ️ امسح محفوظات قديمة'};
+
+/* cards */
+let cards=[],ci=0,back=false;
+function card(){const c=cards[ci];$('#card').innerHTML='<div dir="auto"><small class="mut">'+(back?'الإجابة':'السؤال')+' · دوس للقلب</small><br>'+esc(back?c.a:c.q)+'</div>';$('#fc-n').textContent=(ci+1)+' / '+cards.length}
+$('#go-fc').onclick=()=>run($('#go-fc'),$('#o-fc'),async()=>{$('#fc-nav').hidden=true;$('#o-fc').innerHTML='';
+ let c=await ai('اعمل 12 بطاقة مراجعة من المادة. '+lang()+' مصفوفة JSON فقط: [{"q":"","a":""}]'+material(),true),local=false;
+ c=(c||[]).filter(x=>x&&x.q&&x.a);if(!c.length){c=cloze(12).map(x=>({q:x.q,a:x.o[x.a]}));local=true}
+ if(!c.length){$('#o-fc').innerHTML='<p class="note">ضيف جزء أكبر من الدرس.</p>';return}
+ cards=c;ci=0;back=false;$('#o-fc').innerHTML=(local?offline():'')+'<div class="fc" id="card"></div>';$('#card').onclick=()=>{back=!back;card()};$('#fc-nav').hidden=false;card()});
+const move=d=>{ci=(ci+d+cards.length)%cards.length;back=false;card()};
+$('#next').onclick=()=>move(1);$('#prev').onclick=()=>move(-1);
+
+/* ask */
+$('#go-tu').onclick=()=>{const q=$('#ask').value.trim();if(!q||$('#go-tu').disabled)return;run($('#go-tu'),$('#chat'),async()=>{$('#ask').value='';
+ let r=await ai('أنت معلم. أجب باختصار ووضوح بلغة السؤال، من المادة.\nالسؤال: '+q+material()),local=false;
+ if(!r){local=true;const k=words(q.toLowerCase());r=sentences().map(s=>[k.filter(w=>s.toLowerCase().includes(w)).length,s]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,4).map(x=>'- '+x[1]).join('\n')||'مش لاقي كلام عن ده في ملفك، جرّب تسأل بكلمات تانية.'}
+ $('#chat').insertAdjacentHTML('afterbegin','<div class="note" dir="auto"><b>'+esc(q)+'</b>'+(local?offline():'')+md(r)+'</div>')})};
+$('#ask').onkeydown=e=>{if(e.key==='Enter')$('#go-tu').click()};
+
+/* saved */
+function drawLib(){const a=get('lib',[]);$('#lib-view').innerHTML='';$('#lib').innerHTML=a.map((x,i)=>'<div class="file"><label data-v="'+i+'"><span>'+esc(x.h)+'</span></label><button class="x" data-del="'+i+'">🗑️</button></div>').join('')||'<p class="mut">لسه مفيش حاجة محفوظة.</p>'}
+$('#lib').onclick=e=>{const a=get('lib',[]),d=e.target.dataset.del,v=e.target.closest('[data-v]');
+ if(d!==undefined){if(confirm('تمسحه؟')){a.splice(+d,1);put('lib',a);drawLib()}}else if(v)$('#lib-view').innerHTML=md(a[v.dataset.v].t)};
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));if(b.dataset.t==='lb')drawLib()};
+
+function keyState(){$('#keyst').textContent=KEY?'✅ المفتاح محفوظ':'';$('#keybox').open=!KEY}
+$('#keysave').onclick=()=>{const v=$('#key').value.trim();if(!v)return;KEY=v;try{localStorage.setItem('k',v)}catch(e){}$('#key').value='';keyState()};
+drawFiles();keyState();
+</script>
+</body>
+</html>
